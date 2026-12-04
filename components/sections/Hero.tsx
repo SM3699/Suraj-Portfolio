@@ -2,13 +2,20 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ArrowRight, Mail, Download } from 'lucide-react'
+import { ArrowRight, Mail, Download, MapPin } from 'lucide-react'
 import { PORTFOLIO_DATA } from '@/lib/constants'
-import { slideInUp, slideInLeft, slideInRight, fadeIn } from '@/lib/animations'
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { slideInUp, slideInLeft, slideInRight } from '@/lib/animations'
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
 
-const roles = ['Full Stack Developer', 'React Developer', 'Angular Developer', 'Node.js Developer', 'ASP.NET Developer']
+const roles = [
+  'Full Stack Developer',
+  'Angular & Ionic Developer',
+  'ASP.NET Core Web API Developer',
+  'React & Node.js Developer',
+  'Agentic AI & RAG Builder',
+]
 
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0)
@@ -21,203 +28,176 @@ export function Hero() {
   }, [])
 
   return (
-    <section className="min-h-screen flex items-center justify-center pt-20 pb-20 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 md:grid-cols-[60%_40%] gap-12 items-center">
+    <section className="relative min-h-[calc(100vh-4rem)] flex items-center py-16 md:py-24 overflow-hidden">
+      {/* Subtle background grid + radial fade */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-grid-pattern text-foreground/[0.04] dark:text-foreground/[0.05] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl"
+      />
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Content */}
           <motion.div
             initial="hidden"
             animate="visible"
             variants={slideInLeft}
-            className="z-10"
+            className="lg:col-span-7 z-10"
           >
-            {/* Greeting */}
-            <motion.div
-              variants={fadeIn}
-              className="mb-6"
-            >
-              <span className="text-sm font-semibold text-primary uppercase tracking-widest">
-                Welcome to my portfolio
+            {/* Availability Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-border bg-card/80 backdrop-blur-sm text-xs font-medium text-muted-foreground mb-6">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-            </motion.div>
+              Open to Full-Time Roles &amp; Projects
+            </div>
 
             {/* Name */}
             <motion.h1
               variants={slideInUp}
-              className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 leading-tight"
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 leading-[1.1] text-foreground"
             >
-              <span className="bg-gradient-to-r from-primary via-cyan-500 to-primary bg-clip-text text-transparent">
+              Hi, I&apos;m{' '} <br />
+              <span className="bg-gradient-to-r from-primary via-sky-500 to-cyan-500 bg-clip-text text-transparent">
                 {PORTFOLIO_DATA.name}
               </span>
             </motion.h1>
 
             {/* Rotating Role */}
-            <motion.div
-              variants={slideInUp}
-              className="mb-6 h-16 md:h-20"
-            >
-              <div className="relative h-full">
-                {roles.map((role, index) => (
-                  <motion.div
-                    key={role}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{
-                      opacity: index === roleIndex ? 1 : 0,
-                      y: index === roleIndex ? 0 : 20,
-                    }}
-                    transition={{ duration: 0.5 }}
-                    className="absolute text-2xl md:text-3xl font-bold text-primary"
-                  >
-                    {role}
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
+            <div className="mb-6 h-10 sm:h-12 relative overflow-hidden">
+              {roles.map((role, index) => (
+                <motion.p
+                  key={role}
+                  initial={false}
+                  animate={{
+                    opacity: index === roleIndex ? 1 : 0,
+                    y: index === roleIndex ? 0 : 18,
+                  }}
+                  transition={{ duration: 0.4 }}
+                  className="absolute inset-0 flex items-center text-xl sm:text-2xl font-semibold text-primary font-mono"
+                >
+                  &gt;_ {role}
+                </motion.p>
+              ))}
+            </div>
 
-            {/* Description */}
+            {/* Summary */}
             <motion.p
               variants={slideInUp}
-              className="text-lg text-muted-foreground mb-8 max-w-xl leading-relaxed"
+              className="text-base sm:text-lg text-muted-foreground mb-8 max-w-2xl leading-relaxed"
             >
-              {/* Building scalable, performant web applications with modern technologies. Currently interning at Codeest Software Technology, crafting digital solutions that matter. */}
-              Building modern, scalable web applications with a focus on performance and user experience.
+              {PORTFOLIO_DATA.summary}
             </motion.p>
 
             {/* CTA Buttons */}
             <motion.div
               variants={slideInUp}
-              className="flex flex-col sm:flex-row gap-4 mb-12"
+              className="flex flex-wrap items-center gap-3.5 mb-10"
             >
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <Link
+                href="#projects"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold text-sm sm:text-base hover:bg-primary/90 shadow-sm hover:shadow-md transition-all"
               >
-                <Link
-                  href="#projects"
-                  className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:shadow-lg transition-all"
-                >
-                  View My Work
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </motion.div>
+                View My Work
+                <ArrowRight className="w-4 h-4" />
+              </Link>
 
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <Link
+                href="#contact"
+                className="inline-flex items-center gap-2 px-6 py-3 border border-border bg-card hover:bg-muted text-foreground rounded-lg font-semibold text-sm sm:text-base transition-all"
               >
-                <Link
-                  href={`mailto:${PORTFOLIO_DATA.email}`}
-                  className="inline-flex items-center gap-2 px-8 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary/5 transition-all"
-                >
-                  Get In Touch
-                  <Mail className="w-4 h-4" />
-                </Link>
-              </motion.div>
+                <Mail className="w-4 h-4 text-primary" />
+                Hire / Contact Me
+              </Link>
 
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <a
+                href={PORTFOLIO_DATA.resume}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 border border-border/80 hover:border-primary/50 rounded-lg font-medium text-sm sm:text-base text-muted-foreground hover:text-foreground transition-all"
               >
-                <Link
-                  href={PORTFOLIO_DATA.resume}
-                  download
-                  target="_blank"
-                  className="inline-flex items-center gap-2 px-8 py-3 border-2 border-border rounded-lg font-semibold hover:bg-border/10 transition-all"
-                >
-                  Download Resume
-                  <Download className="w-4 h-4" />
-                </Link>
-              </motion.div>
+                <Download className="w-4 h-4" />
+                Resume
+              </a>
             </motion.div>
 
-            {/* Social Links */}
+            {/* Social Links & Location */}
             <motion.div
               variants={slideInUp}
-              className="flex items-center gap-6"
+              className="flex flex-wrap items-center gap-6 pt-2 border-t border-border/60"
             >
-              <span className="text-sm text-muted-foreground">Follow me:</span>
-              <div className="flex gap-4">
+              <div className="flex items-center gap-3">
                 {[
                   { icon: FaGithub, url: PORTFOLIO_DATA.github, label: 'GitHub' },
                   { icon: FaLinkedin, url: PORTFOLIO_DATA.linkedin, label: 'LinkedIn' },
                   { icon: FaEnvelope, url: `mailto:${PORTFOLIO_DATA.email}`, label: 'Email' },
                 ].map((social) => (
-                  <motion.a
+                  <a
                     key={social.label}
                     href={social.url}
                     target={social.label !== 'Email' ? '_blank' : undefined}
                     rel={social.label !== 'Email' ? 'noopener noreferrer' : undefined}
-                    whileHover={{ scale: 1.2, y: -3 }}
-                    whileTap={{ scale: 0.9 }}
-                    className="p-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-all"
+                    className="inline-flex items-center justify-center h-10 w-10 rounded-lg border border-border bg-card text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
                     aria-label={social.label}
+                    title={social.label}
                   >
-                    <social.icon className="w-5 h-5" />
-                  </motion.a>
+                    <social.icon className="w-4 h-4" />
+                  </a>
                 ))}
+              </div>
+
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <MapPin className="w-4 h-4 text-primary shrink-0" />
+                <span>{PORTFOLIO_DATA.shortLocation}</span>
               </div>
             </motion.div>
           </motion.div>
 
-          {/* Right Side - Decorative Elements */}
+          {/* Right Side - Professional Portrait */}
           <motion.div
             initial="hidden"
             animate="visible"
             variants={slideInRight}
-            className="relative h-96 md:h-full"
+            className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            {/* Animated background elements */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              {/* Gradient blob */}
-              <motion.div
-                animate={{
-                  x: [0, 20, -20, 0],
-                  y: [0, 30, -30, 0],
-                }}
-                transition={{
-                  duration: 8,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-                className="absolute w-64 h-64 bg-gradient-to-r from-primary/20 to-cyan-500/20 rounded-full blur-3xl"
+            <div className="relative w-full max-w-xs sm:max-w-sm lg:max-w-[380px]">
+              {/* Subtle ambient glow */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-primary/20 via-sky-500/15 to-cyan-500/20 blur-xl opacity-80"
               />
 
-              {/* Tech stack icons grid */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{
-                  duration: 20,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-                className="absolute w-80 h-80"
-              >
-                {/* Icon placeholders */}
-                {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary font-bold text-xs border border-primary/20"
-                    style={{
-                      transform: `rotate(${(i * 60)}deg) translateY(-120px)`,
-                    }}
-                    animate={{
-                      y: [0, -10, 0],
-                      boxShadow: [
-                        'none',
-                        '0 10px 25px rgba(37, 99, 235, 0.2)',
-                        'none',
-                      ],
-                    }}
-                    transition={{
-                      duration: 3,
-                      delay: i * 0.2,
-                      repeat: Infinity,
-                    }}
-                  >
-                    {['React', 'Node', 'SQL', 'Angular', 'ASP', 'JS'][i]}
-                  </motion.div>
-                ))}
-              </motion.div>
+              {/* Rounded-rectangle portrait frame */}
+              <div className="relative rounded-3xl border border-border/80 bg-card/90 backdrop-blur-md p-3 shadow-xl shadow-primary/10">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-muted border border-border/50">
+                  <Image
+                    src="/profile.jpg"
+                    alt={`${PORTFOLIO_DATA.name} — ${PORTFOLIO_DATA.title}`}
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 320px, (max-width: 1024px) 384px, 380px"
+                    className="object-cover object-top"
+                  />
+                </div>
+
+                {/* Compact caption strip */}
+                <div className="mt-3 px-2 py-1.5 flex items-center justify-between gap-2 text-xs">
+                  <div>
+                    <p className="font-semibold text-foreground">{PORTFOLIO_DATA.shortName}</p>
+                    <p className="text-muted-foreground font-mono">{PORTFOLIO_DATA.title}</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>

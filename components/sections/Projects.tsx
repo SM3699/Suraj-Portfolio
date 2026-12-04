@@ -1,15 +1,14 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { GitBranch, ExternalLink } from 'lucide-react'
-import Link from 'next/link'
-import { PROJECTS } from '@/lib/constants'
+import { GitBranch, ExternalLink, ArrowUpRight } from 'lucide-react'
+import Image from 'next/image'
+import { PROJECTS, PORTFOLIO_DATA } from '@/lib/constants'
 import { containerVariants, itemVariants } from '@/lib/animations'
-import Image from "next/image";
 
 export function Projects() {
   return (
-    <section id="projects" className="py-20 md:py-32">
+    <section id="projects" className="py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -17,16 +16,16 @@ export function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-14"
         >
-          <span className="text-sm font-semibold text-primary uppercase tracking-widest">
-            Featured Work
+          <span className="text-xs font-mono font-semibold text-primary uppercase tracking-widest">
+            04. Featured Projects
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-2">
-            Projects & Creations
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-2 tracking-tight">
+            Projects &amp; Creations
           </h2>
-          <p className="text-lg text-muted-foreground mt-4 max-w-2xl">
-            A selection of projects that demonstrate my skills in Full Stack development, architecture, and problem-solving.
+          <p className="text-base sm:text-lg text-muted-foreground mt-3 max-w-2xl">
+            Full-stack applications built from the ground up with secure authentication, RESTful APIs, and responsive user interfaces.
           </p>
         </motion.div>
 
@@ -38,141 +37,121 @@ export function Projects() {
           viewport={{ once: true }}
           className="grid grid-cols-1 lg:grid-cols-2 gap-8"
         >
-          {PROJECTS.map((project, index) => (
-            <motion.div
+          {PROJECTS.map((project) => (
+            <motion.article
               key={project.title}
               variants={itemVariants}
-              whileHover={{
-                y: -12,
-                boxShadow: '0 30px 60px rgba(37, 99, 235, 0.15)',
-              }}
-              className="group h-full rounded-lg border border-border/40 overflow-hidden hover:border-primary/50 transition-all"
+              whileHover={{ y: -6 }}
+              className="group flex flex-col h-full rounded-2xl border border-border bg-card overflow-hidden hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 transition-all"
             >
-              {/* Project Image Placeholder */}
-              {/* <div className="h-48 bg-gradient-to-br from-primary/10 to-cyan-500/10 flex items-center justify-center relative overflow-hidden">
-                <motion.div
-                  animate={{
-                    rotate: [0, 5, -5, 0],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                  }}
-                  className="text-6xl font-bold text-primary/20"
-                >
-                  {project.title.split(' ')[0][0]}
-                </motion.div>
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div> */}
-              <div className="relative h-56 overflow-hidden">
+              {/* Project Preview Image */}
+              <div className="relative h-56 sm:h-64 overflow-hidden bg-muted border-b border-border/60">
                 <Image
                   src={project.image}
                   alt={project.title}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-background/90 backdrop-blur-sm text-foreground text-xs font-mono font-medium border border-border/60">
+                  {project.category}
+                </span>
               </div>
 
               {/* Project Content */}
-              <div className="p-8 bg-card">
-                <h3 className="text-2xl font-bold text-foreground mb-2">
-                  {project.title}
-                </h3>
+              <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                    {project.title}
+                  </h3>
 
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  {project.description}
-                </p>
-
-                {/* Features */}
-                <div className="mb-6">
-                  <p className="text-sm font-semibold text-foreground uppercase tracking-widest mb-3">
-                    Key Features
+                  <p className="text-sm sm:text-base text-muted-foreground mb-6 leading-relaxed">
+                    {project.description}
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.features.slice(0, 4).map((feature) => (
-                      <span
-                        key={feature}
-                        className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium"
-                      >
-                        {feature}
-                      </span>
-                    ))}
+
+                  {/* Key Features */}
+                  <div className="mb-6">
+                    <p className="text-xs font-mono font-semibold text-foreground uppercase tracking-widest mb-2.5">
+                      Key Features
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.features.map((feature) => (
+                        <span
+                          key={feature}
+                          className="px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-medium"
+                        >
+                          {feature}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Tech Stack */}
+                  <div className="mb-6">
+                    <p className="text-xs font-mono font-semibold text-foreground uppercase tracking-widest mb-2.5">
+                      Tech Stack
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-md bg-background border border-border text-xs font-mono text-muted-foreground"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                {/* Technologies */}
-                <div className="mb-6">
-                  <p className="text-sm font-semibold text-foreground uppercase tracking-widest mb-3">
-                    Tech Stack
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-500 text-xs font-medium border border-cyan-500/20"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* CTA Buttons */}
-                <div className="flex items-center gap-4">
-                  <motion.a
+                {/* Action Links */}
+                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border/60">
+                  <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors text-sm font-semibold"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-background hover:border-primary/50 text-foreground text-sm font-medium transition-colors"
                   >
-                    <GitBranch className="w-4 h-4" />
-                    GitHub
-                  </motion.a>
+                    <GitBranch className="w-4 h-4 text-primary" />
+                    Source Code
+                  </a>
 
-                  {project.link !== '#' && (
-                    <motion.a
+                  {project.link && project.link !== '#' && (
+                    <a
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-primary/30 text-primary hover:bg-primary/5 transition-colors text-sm font-semibold"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-medium transition-colors"
                     >
                       Live Demo
                       <ExternalLink className="w-4 h-4" />
-                    </motion.a>
+                    </a>
                   )}
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </motion.div>
 
-        {/* View More */}
+        {/* GitHub Profile CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
           viewport={{ once: true }}
-          className="mt-16 text-center"
+          className="mt-12 text-center"
         >
-          <p className="text-muted-foreground mb-4">
-            Interested in seeing more projects?
-          </p>
-          <Link
-            href={`https://github.com/SM3699`}
+          <a
+            href={PORTFOLIO_DATA.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:shadow-lg transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-border bg-card hover:border-primary/50 text-foreground font-semibold text-sm transition-all"
           >
-            <GitBranch className="w-5 h-5" />
-            Visit GitHub Profile
-            <ExternalLink className="w-4 h-4" />
-          </Link>
+            <GitBranch className="w-4 h-4 text-primary" />
+            Explore More Repositories on GitHub
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
         </motion.div>
       </div>
     </section>
